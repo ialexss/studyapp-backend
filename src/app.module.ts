@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { RolesModule } from './roles/roles.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import { SeederModule } from './database/seeds/seeder.module';
+import { StudyModule } from './study/study.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { SeederModule } from './database/seeds/seeder.module';
     UsersModule,
     AuthModule,
     SeederModule,
+    StudyModule,
   ],
   controllers: [AppController],
   providers: [AppService],

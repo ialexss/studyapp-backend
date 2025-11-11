@@ -1,95 +1,107 @@
-# API de Gestión Comercial - Sistema de Autenticación y Autorización
+# 🔧 StudyApp Backend - API REST
 
-API REST desarrollada con NestJS que implementa un sistema completo de autenticación con JWT y autorización basada en roles y permisos dinámicos.
+Backend del sistema StudyApp construido con NestJS, TypeORM y MySQL.
 
-## 🚀 Características Principales
+## 🔗 Repositorios Relacionados
 
-- ✅ **Autenticación JWT**: Sistema completo de login y registro con tokens JWT
-- ✅ **Roles Dinámicos**: Gestión de roles desde la base de datos
-- ✅ **Permisos Dinámicos**: Sistema de permisos granular basado en recursos y acciones
-- ✅ **Guards Reutilizables**: JwtAuthGuard, RolesGuard y PermissionsGuard
-- ✅ **Decoradores Personalizados**: @Public(), @Roles(), @Permissions(), @CurrentUser()
-- ✅ **Validación Automática**: Validación de DTOs con class-validator
-- ✅ **Hash de Contraseñas**: Bcrypt para seguridad de passwords
-- ✅ **TypeORM**: ORM para gestión de base de datos MySQL
-- ✅ **Arquitectura Modular**: Separación de responsabilidades (SRP)
-- ✅ **Documentación Swagger**: API completamente documentada con OpenAPI 3.0
+- **📱 Frontend**: [StudyApp Frontend](https://github.com/tu-usuario/studyapp-frontend) - Aplicación web con Next.js
+- **📚 Documentación General**: [README Principal](../README.md) - Documentación completa del proyecto
 
-## 📋 Requisitos Previos
+> **Nota**: Este es el repositorio del backend. Para ejecutar la aplicación completa, necesitas también el frontend.
 
-- Node.js (v18 o superior)
-- MySQL (v8 o superior)
-- Docker y Docker Compose (opcional)
+---
 
-## 🛠️ Instalación
+## 📋 Tabla de Contenidos
 
-### 1. Clonar el repositorio e instalar dependencias
+- [Características](#características)
+- [Requisitos](#requisitos)
+- [Instalación](#instalación)
+- [Configuración](#configuración)
+- [Ejecución](#ejecución)
+- [Estructura del Proyecto](#estructura-del-proyecto)
+- [API Endpoints](#api-endpoints)
+- [Base de Datos](#base-de-datos)
+- [Autenticación](#autenticación)
+- [Testing](#testing)
+
+## ✨ Características
+
+- ✅ **Autenticación JWT** con refresh tokens
+- ✅ **Sistema de roles y permisos** granular
+- ✅ **CRUD completo** para usuarios, temas y preguntas
+- ✅ **Carga masiva** de preguntas vía CSV
+- ✅ **Sesiones de estudio** con seguimiento
+- ✅ **Estadísticas** y progreso del usuario
+- ✅ **Soft delete** para datos importantes
+- ✅ **Validación** automática con class-validator
+- ✅ **Documentación** con Swagger
+- ✅ **Seeds** para datos iniciales
+
+## 📦 Requisitos
+
+- Node.js >= 18.x
+- npm >= 9.x
+- MySQL >= 8.0
+
+## 🚀 Instalación
 
 ```bash
+# Instalar dependencias
 npm install
 ```
 
-### 2. Configurar la base de datos
+## ⚙️ Configuración
 
-#### Opción A: Usando Docker Compose (Recomendado)
+### 1. Variables de Entorno
 
-```bash
-docker-compose up -d
-```
-
-Esto iniciará un contenedor MySQL con la configuración necesaria.
-
-#### Opción B: MySQL Local
-
-Crea una base de datos MySQL con las siguientes credenciales (o ajusta según tu configuración):
-
-```sql
-CREATE DATABASE db_gest_com;
-CREATE USER 'user_gest_com'@'localhost' IDENTIFIED BY 'root';
-GRANT ALL PRIVILEGES ON db_gest_com.* TO 'user_gest_com'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-### 3. Configurar variables de entorno (Opcional)
-
-Crea un archivo `.env` en la raíz del proyecto:
+Crear archivo `.env` en la raíz del proyecto:
 
 ```env
-# Base de datos
-DB_TYPE=mysql
+# Database Configuration
 DB_HOST=localhost
-DB_PORT=3307
-DB_USERNAME=user_gest_com
-DB_PASSWORD=root
-DB_DATABASE=db_gest_com
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=tu_password
+DB_DATABASE=study_app
 
-# JWT
-JWT_SECRET=tu-secret-key-super-seguro
-JWT_EXPIRES_IN=1d
+# JWT Configuration
+JWT_SECRET=tu_secret_key_super_segura_y_larga
+JWT_EXPIRES_IN=7d
 
-# Puerto
+# Application
 PORT=3000
+NODE_ENV=development
+
+# CORS
+CORS_ORIGIN=http://localhost:3001
 ```
 
-**Nota**: Por defecto, la aplicación ya tiene estos valores configurados en `app.module.ts`.
-
-## 🚀 Ejecución
-
-### Cargar Datos Iniciales (Seeds)
+### 2. Base de Datos
 
 ```bash
+# Crear base de datos
+mysql -u root -p
+CREATE DATABASE study_app;
+exit;
+
+# Ejecutar migraciones (si existen)
+mysql -u root -p study_app < migrations/add-user-topics-questions.sql
+```
+
+### 3. Datos Iniciales (Seeds)
+
+```bash
+# Ejecutar seeds para crear datos iniciales
 npm run seed
 ```
 
 Esto creará:
-- 12 permisos básicos
-- 3 roles (admin, moderator, user)
-- 3 usuarios de prueba
+- Roles: `superadmin`, `admin`, `user`
+- Permisos básicos por recurso
+- Usuario administrador por defecto
+- Temas y preguntas de ejemplo
 
-**Credenciales de prueba**:
-- Admin: `admin@sistema.com` / `Admin123!`
-- Moderator: `moderator@sistema.com` / `Moderator123!`
-- User: `user@sistema.com` / `User123!`
+## 🏃 Ejecución
 
 ### Modo Desarrollo
 
@@ -97,9 +109,7 @@ Esto creará:
 npm run start:dev
 ```
 
-La API estará disponible en: `http://localhost:3000/api`
-
-**Documentación Swagger**: `http://localhost:3000/api/docs`
+El servidor estará disponible en `http://localhost:3000`
 
 ### Modo Producción
 
@@ -111,274 +121,418 @@ npm run build
 npm run start:prod
 ```
 
+### Otros Comandos
+
+```bash
+npm run start          # Modo normal
+npm run lint           # Ejecutar linter
+npm run format         # Formatear código
+npm run test           # Tests unitarios
+npm run test:e2e       # Tests E2E
+npm run test:cov       # Coverage
+```
+
 ## 📁 Estructura del Proyecto
 
 ```
 src/
-├── auth/                    # Módulo de autenticación
-│   ├── decorators/         # Decoradores personalizados
-│   ├── dto/                # DTOs de auth
-│   ├── guards/             # Guards de autenticación
-│   ├── strategies/         # JWT Strategy
-│   ├── auth.controller.ts
-│   ├── auth.service.ts
-│   └── auth.module.ts
+├── auth/                      # Módulo de autenticación
+│   ├── decorators/           # Decoradores personalizados
+│   │   ├── current-user.decorator.ts
+│   │   ├── public.decorator.ts
+│   │   └── roles.decorator.ts
+│   ├── dto/                  # DTOs de autenticación
+│   │   ├── login.dto.ts
+│   │   └── register.dto.ts
+│   ├── guards/               # Guards de seguridad
+│   │   ├── jwt-auth.guard.ts
+│   │   └── roles.guard.ts
+│   ├── strategies/           # Estrategias de autenticación
+│   │   └── jwt.strategy.ts
+│   ├── auth.controller.ts    # Controlador de auth
+│   ├── auth.service.ts       # Servicio de auth
+│   └── auth.module.ts        # Módulo de auth
 │
-├── users/                   # Módulo de usuarios
+├── users/                     # Módulo de usuarios
 │   ├── dto/
+│   │   ├── create-user.dto.ts
+│   │   └── update-user.dto.ts
 │   ├── entities/
+│   │   └── user.entity.ts
 │   ├── users.controller.ts
 │   ├── users.service.ts
 │   └── users.module.ts
 │
-├── roles/                   # Módulo de roles
+├── roles/                     # Módulo de roles
 │   ├── dto/
 │   ├── entities/
+│   │   └── role.entity.ts
 │   ├── roles.controller.ts
 │   ├── roles.service.ts
 │   └── roles.module.ts
 │
-├── permissions/             # Módulo de permisos
-│   ├── dto/
+├── permissions/               # Módulo de permisos
 │   ├── entities/
+│   │   └── permission.entity.ts
 │   ├── permissions.controller.ts
 │   ├── permissions.service.ts
 │   └── permissions.module.ts
 │
-├── app.module.ts           # Módulo principal
-└── main.ts                 # Punto de entrada
+├── study/                     # Módulo de estudio
+│   ├── topics/               # Gestión de temas
+│   │   ├── dto/
+│   │   │   ├── create-topic.dto.ts
+│   │   │   └── update-topic.dto.ts
+│   │   ├── entities/
+│   │   │   └── topic.entity.ts
+│   │   ├── topics.controller.ts
+│   │   ├── topics.service.ts
+│   │   └── topics.module.ts
+│   │
+│   ├── questions/            # Gestión de preguntas
+│   │   ├── dto/
+│   │   │   ├── create-question.dto.ts
+│   │   │   ├── bulk-create-questions.dto.ts
+│   │   │   └── bulk-question-item.dto.ts
+│   │   ├── entities/
+│   │   │   └── question.entity.ts
+│   │   ├── questions.controller.ts
+│   │   ├── questions.service.ts
+│   │   └── questions.module.ts
+│   │
+│   ├── study-sessions/       # Sesiones de estudio
+│   │   ├── dto/
+│   │   ├── entities/
+│   │   │   ├── study-session.entity.ts
+│   │   │   └── session-answer.entity.ts
+│   │   ├── study-sessions.controller.ts
+│   │   ├── study-sessions.service.ts
+│   │   └── study-sessions.module.ts
+│   │
+│   ├── user-progress/        # Progreso del usuario
+│   │   ├── entities/
+│   │   │   ├── user-progress.entity.ts
+│   │   │   └── user-streak.entity.ts
+│   │   ├── user-progress.controller.ts
+│   │   ├── user-progress.service.ts
+│   │   └── user-progress.module.ts
+│   │
+│   ├── statistics/           # Estadísticas
+│   │   ├── statistics.controller.ts
+│   │   ├── statistics.service.ts
+│   │   └── statistics.module.ts
+│   │
+│   └── study.module.ts       # Módulo principal de estudio
+│
+├── database/                  # Configuración de base de datos
+│   ├── seeds/                # Seeds para datos iniciales
+│   │   ├── users.seed.ts
+│   │   ├── roles.seed.ts
+│   │   ├── permissions.seed.ts
+│   │   ├── study-data.ts
+│   │   ├── seeder.service.ts
+│   │   └── seeder.module.ts
+│   └── database.module.ts
+│
+├── app.module.ts              # Módulo principal
+└── main.ts                    # Punto de entrada
 ```
 
-## 📚 Endpoints Disponibles
+## 🔌 API Endpoints
 
-### Autenticación (`/api/auth`)
+### Autenticación
 
-| Método | Endpoint | Descripción | Auth |
-|--------|----------|-------------|------|
-| POST | `/register` | Registrar nuevo usuario | No |
-| POST | `/login` | Iniciar sesión | No |
-| GET | `/profile` | Obtener perfil del usuario | Sí |
-| POST | `/refresh` | Refrescar token JWT | Sí |
-
-### Usuarios (`/api/users`)
-
-| Método | Endpoint | Descripción | Auth |
-|--------|----------|-------------|------|
-| POST | `/` | Crear usuario | Sí |
-| GET | `/` | Listar usuarios | Sí |
-| GET | `/:id` | Obtener usuario | Sí |
-| GET | `/:id/permissions` | Obtener permisos del usuario | Sí |
-| PATCH | `/:id` | Actualizar usuario | Sí |
-| DELETE | `/:id` | Eliminar usuario | Sí |
-| POST | `/:id/roles` | Asignar roles | Sí |
-| DELETE | `/:id/roles` | Remover roles | Sí |
-
-### Roles (`/api/roles`)
-
-| Método | Endpoint | Descripción | Auth |
-|--------|----------|-------------|------|
-| POST | `/` | Crear rol | Sí |
-| GET | `/` | Listar roles | Sí |
-| GET | `/:id` | Obtener rol | Sí |
-| PATCH | `/:id` | Actualizar rol | Sí |
-| DELETE | `/:id` | Eliminar rol | Sí |
-| POST | `/:id/permissions` | Asignar permisos | Sí |
-| DELETE | `/:id/permissions` | Remover permisos | Sí |
-
-### Permisos (`/api/permissions`)
-
-| Método | Endpoint | Descripción | Auth |
-|--------|----------|-------------|------|
-| POST | `/` | Crear permiso | Sí |
-| GET | `/` | Listar permisos | Sí |
-| GET | `/search` | Buscar por recurso/acción | Sí |
-| GET | `/:id` | Obtener permiso | Sí |
-| PATCH | `/:id` | Actualizar permiso | Sí |
-| DELETE | `/:id` | Eliminar permiso | Sí |
-
-## 🔐 Ejemplo de Uso Rápido
-
-### 1. Crear Permisos
-
-```bash
-curl -X POST http://localhost:3000/api/permissions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "users:read",
-    "description": "Leer usuarios",
-    "resource": "users",
-    "action": "read"
-  }'
+```
+POST   /auth/register          # Registrar nuevo usuario
+POST   /auth/login             # Iniciar sesión
+POST   /auth/logout            # Cerrar sesión
+GET    /auth/profile           # Obtener perfil actual
 ```
 
-### 2. Crear Rol con Permisos
+### Usuarios (Requiere autenticación)
 
-```bash
-curl -X POST http://localhost:3000/api/roles \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "admin",
-    "description": "Administrador",
-    "permissionIds": [1, 2, 3, 4]
-  }'
+```
+GET    /users                  # Listar usuarios (admin)
+GET    /users/:id              # Obtener usuario por ID
+POST   /users                  # Crear usuario (admin)
+PATCH  /users/:id              # Actualizar usuario
+DELETE /users/:id              # Eliminar usuario (admin)
+PATCH  /users/:id/roles        # Actualizar roles (admin)
+PATCH  /users/:id/toggle-active # Activar/desactivar (admin)
 ```
 
-### 3. Registrar Usuario
+### Temas
 
-```bash
-curl -X POST http://localhost:3000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "admin@example.com",
-    "password": "admin123",
-    "firstName": "Admin",
-    "lastName": "User",
-    "roleIds": [1]
-  }'
+```
+GET    /topics                 # Listar todos los temas públicos
+GET    /topics/my              # Listar mis temas
+GET    /topics/:id             # Obtener tema por ID
+POST   /topics                 # Crear tema
+PATCH  /topics/:id             # Actualizar tema
+DELETE /topics/:id             # Eliminar tema
 ```
 
-### 4. Login
+### Preguntas
 
-```bash
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "admin@example.com",
-    "password": "admin123"
-  }'
+```
+GET    /questions              # Listar preguntas
+GET    /questions/my           # Listar mis preguntas
+GET    /questions/:id          # Obtener pregunta por ID
+GET    /questions/topic/:topicId  # Preguntas por tema
+POST   /questions              # Crear pregunta
+POST   /questions/bulk         # Carga masiva de preguntas
+PATCH  /questions/:id          # Actualizar pregunta
+DELETE /questions/:id          # Eliminar pregunta
 ```
 
-**Respuesta**:
-```json
+### Sesiones de Estudio
+
+```
+POST   /study-sessions         # Crear sesión
+GET    /study-sessions/:id     # Obtener sesión
+POST   /study-sessions/:id/answers  # Agregar respuesta
+PATCH  /study-sessions/:id/complete # Completar sesión
+GET    /study-sessions/user/history # Historial de sesiones
+```
+
+### Progreso del Usuario
+
+```
+GET    /user-progress          # Obtener progreso general
+GET    /user-progress/topic/:topicId  # Progreso por tema
+POST   /user-progress/review   # Registrar revisión
+GET    /user-progress/streak   # Obtener racha actual
+```
+
+### Estadísticas
+
+```
+GET    /statistics/dashboard   # Estadísticas del dashboard
+GET    /statistics/topic/:topicId  # Estadísticas por tema
+GET    /statistics/performance # Rendimiento general
+```
+
+### Roles y Permisos (Admin)
+
+```
+GET    /roles                  # Listar roles
+POST   /roles                  # Crear rol
+PATCH  /roles/:id              # Actualizar rol
+DELETE /roles/:id              # Eliminar rol
+
+GET    /permissions            # Listar permisos
+POST   /permissions            # Crear permiso
+```
+
+## 🗄️ Base de Datos
+
+### Diagrama de Entidades
+
+```
+users ──┬── user_roles ──── roles ──┬── role_permissions ──── permissions
+        │                           │
+        ├── topics ──── questions   │
+        │                           │
+        ├── study_sessions          │
+        │   └── session_answers     │
+        │                           │
+        ├── user_progress           │
+        └── user_streaks            │
+```
+
+### Entidades Principales
+
+#### User
+```typescript
 {
-  "user": { ... },
-  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  id: number
+  email: string (unique)
+  firstName: string
+  lastName: string
+  password: string (encrypted)
+  isActive: boolean
+  roles: Role[]
+  createdAt: Date
+  updatedAt: Date
+  lastLogin: Date
 }
 ```
 
-### 5. Acceder a Recursos Protegidos
-
-```bash
-curl -X GET http://localhost:3000/api/users \
-  -H "Authorization: Bearer TU_ACCESS_TOKEN"
+#### Topic
+```typescript
+{
+  id: number
+  name: string
+  description: string
+  icon: string
+  color: string
+  userId: number (owner)
+  isPublic: boolean
+  isActive: boolean
+  questions: Question[]
+}
 ```
 
-## 🛡️ Uso de Guards en tu Código
+#### Question
+```typescript
+{
+  id: number
+  topicId: number
+  userId: number (owner)
+  question: string
+  answer: string
+  keyPoints: string[]
+  difficulty: 'easy' | 'medium' | 'hard'
+  tags: string[]
+  isQuickReview: boolean
+  order: number
+}
+```
 
-### Proteger con Roles
+## 🔐 Autenticación y Autorización
+
+### JWT Token
+
+El sistema usa JWT para autenticación. El token se incluye en el header:
+
+```
+Authorization: Bearer <token>
+```
+
+### Guards
+
+#### JwtAuthGuard
+Protege rutas que requieren autenticación.
 
 ```typescript
-import { Controller, Get, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
-import { RolesGuard } from './auth/guards/roles.guard';
-import { Roles } from './auth/decorators/roles.decorator';
+@UseGuards(JwtAuthGuard)
+@Get('profile')
+getProfile(@CurrentUser() user: User) {
+  return user;
+}
+```
 
-@Controller('admin')
+#### RolesGuard
+Protege rutas por rol.
+
+```typescript
 @UseGuards(JwtAuthGuard, RolesGuard)
-export class AdminController {
-  
-  @Roles('admin')
-  @Get('dashboard')
-  getDashboard() {
-    return { message: 'Solo administradores' };
-  }
+@Roles('admin')
+@Get('users')
+getAllUsers() {
+  // Solo admins
 }
 ```
 
-### Proteger con Permisos
+### Decoradores Personalizados
 
 ```typescript
-import { Controller, Delete, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
-import { PermissionsGuard } from './auth/guards/permissions.guard';
-import { Permissions } from './auth/decorators/permissions.decorator';
-
-@Controller('products')
-@UseGuards(JwtAuthGuard, PermissionsGuard)
-export class ProductsController {
-  
-  @Permissions('products:delete')
-  @Delete(':id')
-  remove(@Param('id') id: number) {
-    return this.service.remove(id);
-  }
-}
+@Public()              // Ruta pública (sin autenticación)
+@Roles('admin')        // Requiere rol específico
+@CurrentUser()         // Inyecta usuario actual
 ```
-
-### Endpoint Público
-
-```typescript
-import { Controller, Get } from '@nestjs/common';
-import { Public } from './auth/decorators/public.decorator';
-
-@Controller('public')
-export class PublicController {
-  
-  @Public()
-  @Get('info')
-  getInfo() {
-    return { message: 'Endpoint público' };
-  }
-}
-```
-
-## 📖 Documentación Adicional
-
-- **[SEEDS.md](./docs/SEEDS.md)**: 🌱 Guía de seeds (datos iniciales automatizados)
-- **[SWAGGER.md](./docs/SWAGGER.md)**: Guía completa de uso de Swagger/OpenAPI
-- **[ARCHITECTURE.md](./docs/ARCHITECTURE.md)**: Documentación detallada de la arquitectura
-- **[API_EXAMPLES.md](./docs/API_EXAMPLES.md)**: Ejemplos completos de uso de la API
-- **[SETUP_INICIAL.md](./docs/SETUP_INICIAL.md)**: Guía de configuración inicial manual
-- **[CONFIGURACION.md](./docs/CONFIGURACION.md)**: Guía completa de configuración de entorno
-
-### 🎯 Acceso Rápido
-
-- **Documentación Interactiva**: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
-- **OpenAPI JSON**: [http://localhost:3000/api/docs-json](http://localhost:3000/api/docs-json)
 
 ## 🧪 Testing
 
+### Tests Unitarios
+
 ```bash
-# Unit tests
 npm run test
+```
 
-# E2E tests
+### Tests E2E
+
+```bash
 npm run test:e2e
+```
 
-# Test coverage
+### Coverage
+
+```bash
 npm run test:cov
 ```
 
-## 🏗️ Tecnologías Utilizadas
+## 📚 Documentación API (Swagger)
 
-- **NestJS**: Framework principal
-- **TypeORM**: ORM para base de datos
-- **MySQL**: Base de datos relacional
-- **JWT**: Autenticación con tokens
-- **Passport**: Estrategias de autenticación
-- **Bcrypt**: Hash de contraseñas
-- **Class Validator**: Validación de DTOs
-- **Class Transformer**: Transformación de objetos
+Una vez iniciado el servidor, accede a:
 
-## 🤝 Buenas Prácticas Implementadas
+```
+http://localhost:3000/api
+```
 
-- ✅ **Single Responsibility Principle (SRP)**
-- ✅ **Dependency Injection**
-- ✅ **DTOs con validación**
-- ✅ **Guards reutilizables**
-- ✅ **Decoradores personalizados**
-- ✅ **Manejo de errores HTTP**
-- ✅ **Seguridad de contraseñas**
-- ✅ **Arquitectura modular**
+Aquí encontrarás la documentación interactiva de todos los endpoints.
 
-## 📝 Licencia
+## 🔧 Configuración Adicional
 
-Este proyecto está bajo la licencia UNLICENSED.
+### CORS
 
-## 👤 Autor
+Configurado en `main.ts`:
 
-@ialexss
+```typescript
+app.enableCors({
+  origin: process.env.CORS_ORIGIN || 'http://localhost:3001',
+  credentials: true,
+});
+```
+
+### Validación Global
+
+```typescript
+app.useGlobalPipes(
+  new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }),
+);
+```
+
+### Serialización
+
+Las contraseñas se excluyen automáticamente usando `class-transformer`.
+
+## 🐛 Troubleshooting
+
+### Error de conexión a MySQL
+
+```bash
+# Verificar que MySQL esté corriendo
+mysql -u root -p
+
+# Verificar credenciales en .env
+DB_USERNAME=root
+DB_PASSWORD=tu_password
+```
+
+### Error de JWT
+
+```bash
+# Verificar que JWT_SECRET esté configurado
+JWT_SECRET=tu_secret_key_larga
+```
+
+### Puerto en uso
+
+```bash
+# Cambiar puerto en .env
+PORT=3001
+```
+
+## 📝 Notas de Desarrollo
+
+- Usar DTOs para validación de entrada
+- Implementar soft delete para datos importantes
+- Usar transacciones para operaciones críticas
+- Documentar endpoints con decoradores Swagger
+- Seguir convenciones de NestJS
+
+## 🤝 Contribuir
+
+1. Crear rama feature
+2. Implementar cambios
+3. Escribir tests
+4. Crear PR
 
 ---
 
-Para más información, consulta la [documentación completa](./docs/ARCHITECTURE.md) o los [ejemplos de API](./docs/API_EXAMPLES.md).
+Desarrollado con NestJS ❤️

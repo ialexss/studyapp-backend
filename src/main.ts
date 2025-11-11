@@ -26,15 +26,15 @@ async function bootstrap() {
 
   // Configuración de Swagger
   const config = new DocumentBuilder()
-    .setTitle('API de Gestión Comercial')
+    .setTitle('API StudyApp')
     .setDescription(
-      'API REST con sistema completo de autenticación JWT y autorización basada en roles y permisos dinámicos',
+      'API REST para aplicacion de estudio. Incluye sistema completo de autenticación JWT y autorización basada en roles y permisos dinámicos.',
     )
     .setVersion('1.0')
-    .addTag('auth', 'Endpoints de autenticación y registro')
-    .addTag('users', 'Gestión de usuarios')
-    .addTag('roles', 'Gestión de roles')
-    .addTag('permissions', 'Gestión de permisos')
+    .addTag('Auth', 'Endpoints de autenticación y registro')
+    .addTag('Users', 'Gestión de usuarios')
+    .addTag('Roles', 'Gestión de roles')
+    .addTag('Permissions', 'Gestión de permisos')
     .addBearerAuth(
       {
         type: 'http',
@@ -46,7 +46,7 @@ async function bootstrap() {
       },
       'JWT-auth',
     )
-    .addServer('http://localhost:3000', 'Servidor de Desarrollo')
+    .addServer('http://localhost:3001', 'Servidor de Desarrollo')
     .addServer('https://api.example.com', 'Servidor de Producción')
     .build();
 
@@ -57,10 +57,10 @@ async function bootstrap() {
       tagsSorter: 'alpha',
       operationsSorter: 'alpha',
     },
-    customSiteTitle: 'API Docs - Gestión Comercial',
+    customSiteTitle: 'API Docs - StudyApp',
   });
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3001);
   console.log(`Application is running on: ${await app.getUrl()}`);
   console.log(`Swagger documentation: ${await app.getUrl()}/api/docs`);
 }

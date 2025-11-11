@@ -2,12 +2,12 @@ version: "3.8"
 services:
   mysql:
     image: mysql:8.0
-    container_name: mysql_db_gest_com
+    container_name: mysql_db_studyapp
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: db_gest_com
-      MYSQL_USER: user_gest_com
+      MYSQL_DATABASE: db_studyapp
+      MYSQL_USER: user_studyapp
       MYSQL_PASSWORD: root
     volumes:
       - ./mysql:/var/lib/mysql

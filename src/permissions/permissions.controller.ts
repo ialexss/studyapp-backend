@@ -23,7 +23,7 @@ import { PermissionsService } from './permissions.service';
 import { CreatePermissionDto } from './dto/create-permission.dto';
 import { UpdatePermissionDto } from './dto/update-permission.dto';
 
-@ApiTags('permissions')
+@ApiTags('Permissions')
 @ApiBearerAuth('JWT-auth')
 @Controller('permissions')
 export class PermissionsController {
@@ -161,4 +161,3 @@ export class PermissionsController {
     return this.permissionsService.remove(id);
   }
 }
-

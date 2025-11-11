@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
 import { Permission } from '../../permissions/entities/permission.entity';
 import { Role } from '../../roles/entities/role.entity';
@@ -8,6 +8,7 @@ import { User } from '../../users/entities/user.entity';
 import { permissionsSeed } from './permissions.seed';
 import { rolesSeed } from './roles.seed';
 import { usersSeed } from './users.seed';
+import { seedStudyData } from './study.seed';
 
 @Injectable()
 export class SeederService {
@@ -20,6 +21,7 @@ export class SeederService {
     private roleRepository: Repository<Role>,
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    private dataSource: DataSource,
   ) {}
 
   async seed() {
@@ -29,6 +31,7 @@ export class SeederService {
       await this.seedPermissions();
       await this.seedRoles();
       await this.seedUsers();
+      await seedStudyData(this.dataSource);
 
       this.logger.log('✅ Seeding completado exitosamente!');
     } catch (error) {
