@@ -4,8 +4,7 @@ Backend del sistema StudyApp construido con NestJS, TypeORM y MySQL.
 
 ## 🔗 Repositorios Relacionados
 
-- **📱 Frontend**: [StudyApp Frontend](https://github.com/tu-usuario/studyapp-frontend) - Aplicación web con Next.js
-- **📚 Documentación General**: [README Principal](../README.md) - Documentación completa del proyecto
+- **📱 Frontend**: [StudyApp Frontend](https://github.com/ialexss/studyapp-frontend) - Aplicación web con Next.js
 
 > **Nota**: Este es el repositorio del backend. Para ejecutar la aplicación completa, necesitas también el frontend.
 
